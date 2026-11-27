@@ -1,0 +1,16 @@
+{"id": "q01", "question": "What was Musterbank's net profit in 2024?", "source": "musterbank_2024_annual-report.md", "pages": [1, 2], "answer_contains": ["412"]}
+{"id": "q02", "question": "How much did net profit grow compared with 2023?", "source": "musterbank_2024_annual-report.md", "pages": [1, 2], "answer_contains": ["15.7"]}
+{"id": "q03", "question": "What dividend per share is proposed for 2024?", "source": "musterbank_2024_annual-report.md", "pages": [1], "answer_contains": ["0.85"]}
+{"id": "q04", "question": "What was the cost-income ratio in 2024?", "source": "musterbank_2024_annual-report.md", "pages": [1, 2], "answer_contains": ["58.4"]}
+{"id": "q05", "question": "Wie hoch war die harte Kernkapitalquote Ende 2024?", "source": "musterbank_2024_annual-report.md", "pages": [2, 5], "answer_contains": ["14,8", "14.8"]}
+{"id": "q06", "question": "What is the liquidity coverage ratio?", "source": "musterbank_2024_annual-report.md", "pages": [2], "answer_contains": ["148"]}
+{"id": "q07", "question": "How large is the commercial real estate portfolio and how did its loan loss provisions develop?", "source": "musterbank_2024_annual-report.md", "pages": [3], "answer_contains": ["7.2", "96"]}
+{"id": "q08", "question": "What net profit does the bank expect for 2025?", "source": "musterbank_2024_annual-report.md", "pages": [4], "answer_contains": ["380"]}
+{"id": "q09", "question": "Welche Auswirkung hätte ein Zinsanstieg um 200 Basispunkte?", "source": "musterbank_2024_annual-report.md", "pages": [5], "answer_contains": ["6,3", "6.3"]}
+{"id": "q10", "question": "How did the bank prepare for DORA?", "source": "musterbank_2024_annual-report.md", "pages": [5], "answer_contains": ["register", "Register"]}
+{"id": "q11", "question": "What is the maximum loan-to-value for residential real estate?", "source": "musterbank_2024_credit-policy.md", "pages": [2], "answer_contains": ["80"]}
+{"id": "q12", "question": "Who has to approve a loan of EUR 8 million?", "source": "musterbank_2024_credit-policy.md", "pages": [1], "answer_contains": ["Credit Committee"]}
+{"id": "q13", "question": "When is an exposure classified as non-performing?", "source": "musterbank_2024_credit-policy.md", "pages": [2], "answer_contains": ["90"]}
+{"id": "q14", "question": "Which borrowers are excluded because of ESG rules?", "source": "musterbank_2024_credit-policy.md", "pages": [2], "answer_contains": ["coal"]}
+{"id": "q15", "question": "What is the maximum DSTI ratio for households?", "source": "musterbank_2024_credit-policy.md", "pages": [2], "answer_contains": ["40"]}
+{"id": "q16", "question": "What was Musterbank's market share in Japan?", "source": null, "pages": [], "answer_contains": [], "expect_not_found": true}

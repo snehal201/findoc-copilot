@@ -1,0 +1,31 @@
+# Ollama runs on the host machine; containers reach it via host.docker.internal.
+# Build the index first (locally or: docker compose run --rm api python -m findoc.cli ingest)
+
+x-common: &common
+  build: .
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    OLLAMA_URL: http://host.docker.internal:11434
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - ./data:/app/data
+    - hf-cache:/root/.cache/huggingface
+
+services:
+  api:
+    <<: *common
+    ports:
+      - "8000:8000"
+    command: uvicorn findoc.api:app --host 0.0.0.0 --port 8000
+
+  ui:
+    <<: *common
+    ports:
+      - "8501:8501"
+    command: streamlit run app/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+
+volumes:
+  hf-cache:

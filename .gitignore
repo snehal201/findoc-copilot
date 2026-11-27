@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+data/index/*
+!data/index/.gitkeep
+data/raw/*
+!data/raw/README.md
+data/kaggle_*/
+eval/kaggle_questions.jsonl
+eval/results_*.json
