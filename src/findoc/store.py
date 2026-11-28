@@ -103,7 +103,7 @@ class IndexStore:
     @property
     def bm25(self) -> BM25Okapi | None:
         if self._bm25 is None and self.chunks:
-            self._bm25 = BM25Okapi([tokenize(c.text) for c in self.chunks])
+            self._bm25 = BM25Okapi([tokenize(c.search_text) for c in self.chunks])
         return self._bm25
 
     # ---------- write ----------
@@ -125,7 +125,7 @@ class IndexStore:
                 ids=[c.id for c in batch],
                 documents=[c.text for c in batch],
                 metadatas=[c.metadata() for c in batch],
-                embeddings=self.embedder.embed_documents([c.text for c in batch]),
+                embeddings=self.embedder.embed_documents([c.search_text for c in batch]),
             )
 
         with self.chunks_path.open("w", encoding="utf-8") as f:

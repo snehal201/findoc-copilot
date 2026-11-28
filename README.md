@@ -136,6 +136,39 @@ python eval/run_eval.py --answers  # + answer accuracy, refusal accuracy, citati
 
 Results are saved to `eval/results_<timestamp>.json`. When you add real documents, add questions about them too.
 
+### Results on real annual reports
+
+Gold set: 16 questions with known answers taken from the financial statements of 10 annual reports
+from the Kaggle Enterprise RAG dataset (`eval/kaggle_gold.jsonl`; about 7,300 chunks; no company filter, top-6).
+A hit means a passage from the page holding the correct figure was retrieved.
+
+```powershell
+python eval/run_eval.py --questions eval/kaggle_gold.jsonl -k 6 --rerank
+```
+
+| Retrieval | Baseline hit@1 | Baseline hit@6 | Baseline MRR | **Improved hit@1** | **Improved hit@6** | **Improved MRR** |
+|---|---|---|---|---|---|---|
+| Vector (multilingual-e5) | 0.13 | 0.38 | 0.20 | 0.31 | 0.63 | 0.42 |
+| BM25 | 0.19 | 0.44 | 0.27 | 0.13 | 0.69 | 0.31 |
+| **Hybrid (RRF)** | 0.19 | 0.44 | 0.29 | **0.56** | **0.69** | **0.63** |
+| Hybrid + cross-encoder reranker | – | – | – | 0.50 | 0.75 | 0.57 |
+
+What changed between baseline and improved:
+1. **Table-aware chunking.** Markdown tables are kept intact, cleaned of converter padding, and split by rows
+   with the header row repeated, so a line item never loses its column headers.
+2. **Contextual chunk headers.** Each chunk is embedded and indexed together with
+   `company | year | document type | section`, so a question naming the company or statement can match a bare table row.
+3. **Finance synonym expansion for BM25.** For example "revenue" also searches "total interest income" and "net interest income".
+4. **Stricter grounding prompt.** The model may not build a metric by adding other line items or give one line item under another's name.
+
+Example of the fix (Medallion Financial, a bank, asked for net interest income; LLM: gemma4 via Ollama):
+- Baseline: retrieval missed the income statement, and the model added interest income lines and called the result
+  "net interest income" (USD 196.6m, **wrong**).
+- Improved: USD 160.4m (2022) vs USD 127.8m (2021), citing the income statement on page 71 and noting "in thousands" (**correct**).
+
+The reranker improves hit@6 but lowers hit@1 on this small set, so it stays optional (`USE_RERANKER=true`).
+With 16 questions the numbers are indicative, not statistically robust.
+
 ## Tests
 
 ```powershell
@@ -163,6 +196,7 @@ tests/                 pytest unit tests
 ## Roadmap
 
 - [x] Week 1: core RAG, citations, hybrid search, CLI / API / UI, retrieval eval
-- [ ] Week 2: table-aware extraction for financial statements, German regulatory docs, reranker comparison
+- [x] Week 2: table-aware chunking, contextual chunk headers, finance synonyms, reranker comparison, gold eval on real reports
+- [ ] Next: German regulatory documents (MaRisk), larger gold set, page-level answer check in the eval
 - [ ] Week 3: RAGAS evaluation (faithfulness, answer relevance, context recall), LangGraph agent with a calculator tool for YoY growth
 - [ ] Later: MLflow tracking, GitHub Actions CI, monitoring

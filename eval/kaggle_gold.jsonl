@@ -1,0 +1,16 @@
+{"id": "g01", "question": "What was Medallion Financial Corp.'s net interest income in 2022?", "source": "medallion-financial-corp_2022_annual-report.md", "pages": [39, 71, 92], "answer_contains": ["160,436"]}
+{"id": "g02", "question": "What were Medallion Financial Corp.'s total assets at the end of 2022?", "source": "medallion-financial-corp_2022_annual-report.md", "pages": [39], "answer_contains": ["2,079,250"]}
+{"id": "g03", "question": "How much net cash was provided by operating activities at Medallion Financial Corp. in 2022?", "source": "medallion-financial-corp_2022_annual-report.md", "pages": [74], "answer_contains": ["108,740"]}
+{"id": "g04", "question": "What were ACRES Commercial Realty Corp.'s total revenues in 2022?", "source": "acres-commercial-realty-corp_2022_annual-report.md", "pages": [94], "answer_contains": ["75,170"]}
+{"id": "g05", "question": "What were the total assets of ACRES Commercial Realty Corp. at year-end 2022?", "source": "acres-commercial-realty-corp_2022_annual-report.md", "pages": [92], "answer_contains": ["2,376,652"]}
+{"id": "g06", "question": "What was ACRES Commercial Realty Corp.'s total equity at the end of 2022?", "source": "acres-commercial-realty-corp_2022_annual-report.md", "pages": [92, 98], "answer_contains": ["441,314"]}
+{"id": "g07", "question": "What revenue did Downer EDI Limited report for the year?", "source": "downer-edi-limited_2022_annual-report.md", "pages": [54, 61, 71], "answer_contains": ["10,989.0"]}
+{"id": "g08", "question": "What were Downer EDI Limited's basic earnings per share?", "source": "downer-edi-limited_2022_annual-report.md", "pages": [61, 76], "answer_contains": ["21.3"]}
+{"id": "g09", "question": "What was Aurora Innovation's net loss in 2022?", "source": "aurora-innovation-inc_2022_annual-report.md", "pages": [20, 55, 63, 64, 65, 66], "answer_contains": ["1,723"]}
+{"id": "g10", "question": "What was NextNav's total revenue in 2022?", "source": "nextnav-inc_2022_annual-report.md", "pages": [44, 45, 61, 69], "answer_contains": ["3,926"]}
+{"id": "g11", "question": "What was NextNav's net loss in 2022?", "source": "nextnav-inc_2022_annual-report.md", "pages": [44, 61, 62, 63, 71], "answer_contains": ["40,116"]}
+{"id": "g12", "question": "What were Odyssey Gold Limited's total assets at year end?", "source": "odyssey-gold-limited_2022_annual-report.md", "pages": [33], "answer_contains": ["12,778,147"]}
+{"id": "g13", "question": "What was Peako Limited's net loss for the year?", "source": "peako-limited_2022_annual-report.md", "pages": [32, 34, 36, 44, 52, 56], "answer_contains": ["1,104,118"]}
+{"id": "g14", "question": "What revenue did Mosaic Brands Limited report for the latest year?", "source": "mosaic-brands-limited_unknown_annual-report.md", "pages": [41, 47, 61], "answer_contains": ["619,651"]}
+{"id": "g15", "question": "What were Crombie REIT's total assets?", "source": "crombie-reit_unknown_annual-report.md", "pages": [52, 94], "answer_contains": ["4,078,398"]}
+{"id": "g16", "question": "What was Aptevo Therapeutics' net income from continuing operations in 2022?", "source": "aptevo-therapeutics-inc_2022_annual-report.md", "pages": [81, 96, 100], "answer_contains": ["7,014"]}

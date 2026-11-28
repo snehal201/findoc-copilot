@@ -42,15 +42,23 @@ def first_correct_rank(hits, q: dict) -> int | None:
     return None
 
 
-def eval_retrieval(store: IndexStore, questions: list[dict], k: int) -> dict:
+def eval_retrieval(store: IndexStore, questions: list[dict], k: int, rerank: bool = False) -> dict:
     answerable = [q for q in questions if q.get("source")]
     if not answerable:
         return {"note": "no questions with an expected source page; retrieval metrics skipped"}
+    configs = {
+        "vector": dict(mode="vector"),
+        "bm25": dict(mode="bm25"),
+        "hybrid": dict(mode="hybrid"),
+    }
+    if rerank:
+        configs["hybrid+rerank"] = dict(mode="hybrid", use_reranker=True,
+                                        reranker_model=settings.reranker_model)
     results = {}
-    for mode in ("vector", "bm25", "hybrid"):
-        retriever = Retriever(store, mode=mode)
+    for name, cfg in configs.items():
+        retriever = Retriever(store, **cfg)
         ranks = [first_correct_rank(retriever.retrieve(q["question"], top_k=k), q) for q in answerable]
-        results[mode] = {
+        results[name] = {
             f"hit@{k}": round(sum(r is not None for r in ranks) / len(ranks), 3),
             "hit@1": round(sum(r == 1 for r in ranks) / len(ranks), 3),
             "mrr": round(sum(1 / r for r in ranks if r) / len(ranks), 3),
@@ -107,6 +115,7 @@ def main() -> None:
     parser.add_argument("--questions", type=Path, default=QUESTIONS,
                         help="Questions file (default: eval/questions.jsonl)")
     parser.add_argument("--limit", type=int, default=0, help="Only use the first N questions")
+    parser.add_argument("--rerank", action="store_true", help="Also evaluate hybrid + cross-encoder reranker")
     args = parser.parse_args()
 
     store = IndexStore(settings.index_dir)
@@ -117,14 +126,14 @@ def main() -> None:
         questions = questions[: args.limit]
 
     report = {"questions_file": args.questions.name, "k": args.k, "n_questions": len(questions),
-              "retrieval": eval_retrieval(store, questions, args.k)}
+              "retrieval": eval_retrieval(store, questions, args.k, args.rerank)}
     print("\nRetrieval results")
     if "note" in report["retrieval"]:
         print(f"  {report['retrieval']['note']}")
     else:
-        print(f"{'mode':<8} {'hit@1':>7} {f'hit@{args.k}':>7} {'MRR':>7}")
+        print(f"{'mode':<14} {'hit@1':>7} {f'hit@{args.k}':>7} {'MRR':>7}")
         for mode, m in report["retrieval"].items():
-            print(f"{mode:<8} {m['hit@1']:>7} {m[f'hit@{args.k}']:>7} {m['mrr']:>7}")
+            print(f"{mode:<14} {m['hit@1']:>7} {m[f'hit@{args.k}']:>7} {m['mrr']:>7}")
 
     if args.answers:
         print("\nAnswer evaluation")

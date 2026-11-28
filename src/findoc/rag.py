@@ -19,11 +19,19 @@ Rules:
 1. Answer ONLY from the numbered context passages. Never use outside knowledge.
 2. Cite every factual statement with the passage number in square brackets, e.g. [2].
    Cite multiple passages like [1][3].
-3. Copy figures exactly as written in the context (keep units and currency, e.g. "EUR 1.2 bn").
-   If you compute something (growth rate, difference), show the inputs and the calculation.
-4. If the context does not contain the answer, reply exactly: "{NOT_FOUND}"
+3. Copy figures exactly as written in the context, with units and currency. Tables often state
+   the unit in a header or caption (e.g. "in thousands", "$m"); mention it when it is given.
+4. Only report a metric if the context names it explicitly. NEVER build a metric yourself by adding
+   or subtracting other line items, and never give one line item under another item's name
+   (e.g. do not present "total interest income" as "net interest income").
+   If the exact metric is missing but a closely related one is present, say so plainly:
+   "The report does not state X; it reports Y = ... [n]".
+5. Only compute growth rates or differences when asked, from figures that are explicitly in the
+   context, and show the inputs and the calculation.
+6. Watch the column headers: make sure a figure belongs to the requested year and company.
+7. If the context does not contain the answer, reply exactly: "{NOT_FOUND}"
    If it contains only part of the answer, give that part and say what is missing.
-5. Answer in the language of the question (German or English), even if the sources are in
+8. Answer in the language of the question (German or English), even if the sources are in
    the other language. Be concise: short paragraphs or bullet points."""
 
 
@@ -58,7 +66,8 @@ def format_context(hits: list[Hit]) -> str:
     blocks = []
     for i, hit in enumerate(hits, start=1):
         c = hit.chunk
-        header = f"[{i}] {c.company} | {c.year} | {c.doc_type} | {c.source}, page {c.page}"
+        section = f" | section: {c.section}" if c.section else ""
+        header = f"[{i}] {c.company} | {c.year} | {c.doc_type} | {c.source}, page {c.page}{section}"
         blocks.append(f"{header}\n{c.text}")
     return "\n\n".join(blocks)
 

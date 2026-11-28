@@ -94,3 +94,28 @@ def test_empty_index_returns_not_found(tmp_path):
 
 def test_cited_refs():
     assert cited_refs("A [1] and B [2][3].") == {1, 2, 3}
+
+
+# ---------- finance synonyms ----------
+from findoc.retriever import expand_query  # noqa: E402
+
+
+def test_expand_query_adds_finance_synonyms():
+    q = expand_query("What was the revenue in 2022?")
+    assert "net interest income" in q and "umsatzerlöse" in q
+    assert expand_query("Who is the CEO?") == "Who is the CEO?"
+
+
+def test_bm25_finds_bank_line_item_for_revenue_question(tmp_path):
+    store = IndexStore(tmp_path, embedder=FakeEmbedder())
+    store.rebuild([
+        make_chunk(1, "| Net interest income | $ 160,436 | $ 127,826 |"),
+        make_chunk(2, "Our employees are our most important asset and we invest in training."),
+        make_chunk(3, "The board met eleven times during the year to discuss strategy."),
+        make_chunk(4, "Sustainability targets were set for all business units."),
+        make_chunk(5, "The auditor issued an unqualified opinion on the financial statements."),
+    ])
+    hits = Retriever(store, mode="bm25").retrieve("What was the revenue?", top_k=1)
+    assert hits and hits[0].chunk.id == "c1"
+    plain = Retriever(store, mode="bm25", expand_synonyms=False).retrieve("What was the revenue?", top_k=1)
+    assert not plain or plain[0].chunk.id != "c1"  # without synonyms the bank row is missed
