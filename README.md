@@ -4,6 +4,9 @@
 Analysts, controllers and compliance teams can ask questions about annual reports and regulatory texts.
 Every answer cites the document and page it came from.
 
+**Live demo (retrieval only):** [findoc-copilot.streamlit.app](https://findoc-copilot.streamlit.app/)
+shows the hybrid search over two fictional sample documents. The full app with LLM answers runs locally (see below).
+
 > "What was the net profit in 2024 compared with 2023?"
 > "Wie hoch war die harte Kernkapitalquote Ende 2024?"
 > "Who has to approve a loan of EUR 8 million under our credit policy?"
