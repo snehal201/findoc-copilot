@@ -41,7 +41,9 @@ class Settings:
 
     raw_dir: Path = PROJECT_ROOT / "data" / "raw"
     sample_dir: Path = PROJECT_ROOT / "data" / "sample"
-    index_dir: Path = PROJECT_ROOT / "data" / "index"
+    index_dir: Path = field(
+        default_factory=lambda: Path(os.getenv("INDEX_DIR", str(PROJECT_ROOT / "data" / "index")))
+    )
 
 
 settings = Settings()

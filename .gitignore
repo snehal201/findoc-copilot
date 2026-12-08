@@ -6,6 +6,7 @@ __pycache__/
 *.egg-info/
 data/index/*
 !data/index/.gitkeep
+data/demo_index/
 data/raw/*
 !data/raw/README.md
 data/raw/.kaggle_prepared.txt

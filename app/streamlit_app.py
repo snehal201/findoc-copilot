@@ -18,9 +18,15 @@ REPO_URL = "https://github.com/snehal201/findoc-copilot"
 st.set_page_config(page_title="FinDoc Copilot", page_icon="📊", layout="wide")
 
 
-@st.cache_resource(show_spinner="Loading index and embedding model ...")
+@st.cache_resource(show_spinner="Loading index and embedding model (first start can take a minute) ...")
 def load_pipeline() -> RAGPipeline:
     rag = RAGPipeline()
+    if DEMO and not rag.store.chunks:
+        # Public demo: index the fictional sample documents on first start.
+        from findoc.ingest import build_chunks, find_documents
+
+        paths = find_documents(settings.sample_dir)
+        rag.store.rebuild(build_chunks(paths, settings.chunk_size, settings.chunk_overlap))
     _ = rag.store.chunks
     return rag
 

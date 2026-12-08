@@ -1,0 +1,13 @@
+# Dependencies for the retrieval-only demo on Streamlit Community Cloud.
+# CPU-only torch keeps the install small enough for the free tier.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+sentence-transformers>=3.0
+chromadb>=0.5
+rank-bm25>=0.2.2
+langchain-text-splitters>=0.2
+pymupdf>=1.24
+python-dotenv>=1.0
+requests>=2.31
+streamlit>=1.35
+pysqlite3-binary; sys_platform == "linux"
