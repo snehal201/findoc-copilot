@@ -97,6 +97,21 @@ class RAGPipeline:
     def set_provider(self, provider: str) -> None:
         self._llm = get_llm(provider)
 
+    def search(self, question: str, filters: dict | None = None, top_k: int | None = None) -> Answer:
+        """Retrieval only, no LLM call: returns the ranked passages as sources."""
+        start = time.perf_counter()
+        hits = self.retriever.retrieve(question, top_k=top_k or settings.top_k, filters=filters)
+        sources = [
+            Source(
+                ref=i, source=h.chunk.source, page=h.chunk.page, company=h.chunk.company,
+                year=h.chunk.year, doc_type=h.chunk.doc_type, score=round(h.score, 4),
+                text=h.chunk.text,
+            )
+            for i, h in enumerate(hits, start=1)
+        ]
+        return Answer(question, "" if sources else NOT_FOUND, sources, "retrieval-only",
+                      self.retriever.mode, round(time.perf_counter() - start, 2))
+
     def ask(self, question: str, filters: dict | None = None, top_k: int | None = None) -> Answer:
         start = time.perf_counter()
         hits = self.retriever.retrieve(question, top_k=top_k or settings.top_k, filters=filters)

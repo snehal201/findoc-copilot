@@ -17,6 +17,8 @@ def _bool(name: str, default: bool) -> bool:
 
 @dataclass
 class Settings:
+    # Retrieval-only public demo: no LLM calls, the app shows the cited passages instead.
+    demo_mode: bool = field(default_factory=lambda: _bool("DEMO_MODE", False))
     llm_provider: str = field(default_factory=lambda: os.getenv("LLM_PROVIDER", "ollama"))
     ollama_url: str = field(default_factory=lambda: os.getenv("OLLAMA_URL", "http://localhost:11434"))
     ollama_model: str = field(default_factory=lambda: os.getenv("OLLAMA_MODEL", "gemma4"))
